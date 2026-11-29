@@ -1,0 +1,35 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - run: node --test tests/*.test.mjs
+      - run: python3 -m unittest discover -s tests
+
+  native-keys:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: herdrdev/herdr-app
+          ref: 4eec49896b060f60114db94123c07bf97434688f
+          path: .upstream/herdr-app
+          submodules: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: rustup toolchain install 1.96.1 --profile minimal
+      - run: cargo +1.96.1 test --locked --manifest-path tests/native-keys/Cargo.toml
