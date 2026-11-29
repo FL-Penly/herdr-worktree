@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "新建 Tab",
+  "overlay": { "kind": "dialog", "width": 440, "height": 340 }
+}

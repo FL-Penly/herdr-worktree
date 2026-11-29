@@ -1,0 +1,176 @@
+{
+  "id": "root",
+  "type": "row",
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    7
+  ],
+  "background": "canvas",
+  "terminal_padding": [
+    14,
+    12
+  ],
+  "divider": {
+    "width": 1,
+    "color": "border"
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": {
+        "px": 290
+      },
+      "min": 76,
+      "max": 480,
+      "background": "chrome",
+      "resizable": false,
+      "children": [
+        {
+          "id": "brand",
+          "type": "block",
+          "size": {
+            "px": 28
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "worktree-sidebar",
+            "props": {
+              "role": "brand"
+            }
+          }
+        },
+        {
+          "id": "worktree",
+          "type": "block",
+          "content": {
+            "mod": "worktree-sidebar"
+          }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "type": "column",
+      "resizable": false,
+      "children": [
+        {
+          "id": "tabs",
+          "type": "block",
+          "size": {
+            "px": 28
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "worktree-sidebar",
+            "props": {
+              "role": "toolbar"
+            }
+          }
+        },
+        {
+          "id": "work-body",
+          "type": "row",
+          "padding": 10,
+          "gap": 8,
+          "children": [
+            {
+              "id": "main",
+              "type": "block",
+              "content": {
+                "tab": "active",
+                "pane": {
+                  "gap": 8,
+                  "radius": 10,
+                  "background": "background",
+                  "lone": true,
+                  "border": {
+                    "width": 1,
+                    "color": "border"
+                  },
+                  "focus": {
+                    "width": 1,
+                    "color": "accent"
+                  },
+                  "header": {
+                    "content": {
+                      "mod": "worktree-sidebar",
+                      "props": {
+                        "role": "pane"
+                      }
+                    },
+                    "height": 32,
+                    "position": "top",
+                    "reveal": "always"
+                  }
+                }
+              }
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": {
+                "px": 368
+              },
+              "min": 280,
+              "max": 900,
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files"
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "status",
+          "type": "block",
+          "size": {
+            "px": 28
+          },
+          "content": {
+            "mod": "workspace-status"
+          }
+        }
+      ]
+    }
+  ],
+  "theme": "graphite",
+  "colors": {
+    "chrome": "#292b37",
+    "background": "#1c202a",
+    "canvas": "#202430",
+    "surface": "#252936",
+    "raised": "#303543",
+    "hover": "#353a48",
+    "selected": "#383e4e",
+    "border": "#383d4a",
+    "muted": "#afb4c2",
+    "dim": "#969eb0",
+    "accent": "#ffab89",
+    "blocked": "#ffab89",
+    "working": "#d0b78b",
+    "done": "#a3c987"
+  },
+  "preview": "layouts/herdr-worktree.png"
+}

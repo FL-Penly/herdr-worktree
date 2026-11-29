@@ -1,0 +1,9 @@
+Herdr Worktree
+Copyright 2026 FL-Penly and contributors
+
+The layout adapts the default layout from herdrdev/herdr-app, licensed under
+Apache-2.0. Changes include the sidebar, tab bar, pane headers and colors.
+https://github.com/herdrdev/herdr-app
+
+Notices and license texts for the bundled icons are in
+mods/worktree-sidebar/icons/LICENSES.txt.

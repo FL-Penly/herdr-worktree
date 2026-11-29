@@ -1,0 +1,17 @@
+[package]
+name = "worktree-keymap-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[test]]
+name = "keys"
+path = "keys.rs"
+
+[dev-dependencies]
+gpui = { package = "gpui-pre", path = "../../.upstream/herdr-app/vendor/gpui-pre", default-features = false, features = ["test-support"] }
+serde_json = "1"
+anyhow = "1"
+
+[profile.test]
+debug = 0
